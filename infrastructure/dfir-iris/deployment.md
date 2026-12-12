@@ -1,95 +1,62 @@
-# DFIR-IRIS — Deployment
+# Implantação do DFIR-IRIS
 
-## 1. Objetivo
+## Ambiente
 
-Documentar a implantação do DFIR-IRIS como plataforma de gerenciamento de incidentes de segurança do Blue Team do Digital Crows.
+O DFIR-IRIS v2.4.29 foi implantado na máquina virtual DC-SOC-TOOLS01 utilizando Docker Compose.
 
-## 2. Infraestrutura
+Diretório de instalação:
 
-| Componente | Especificação |
-|---|---|
-| Hostname | DC-SOC-TOOLS01 |
-| Sistema operacional | Ubuntu Server 24.04.5 LTS |
-| Hypervisor | Oracle VirtualBox |
-| Armazenamento provisionado | 60 GB |
-| Rede | NAT |
-| Aplicação | DFIR-IRIS v2.4.29 |
-| Plataforma | Docker Compose |
+```text
+/opt/digital-crows/iris-web
+```
 
-## 3. Arquitetura da aplicação
-
-A aplicação foi implantada utilizando cinco containers:
+## Arquitetura dos contêineres
 
 | Serviço | Responsabilidade |
 |---|---|
-| App | Interface web e processamento da aplicação |
-| DB | Persistência dos dados no PostgreSQL |
-| Nginx | Proxy reverso e terminação TLS |
-| RabbitMQ | Gerenciamento de filas |
-| Worker | Processamento de tarefas assíncronas |
+| App | Aplicação principal |
+| Database | Armazenamento persistente PostgreSQL |
+| Nginx | Proxy reverso HTTPS |
+| RabbitMQ | Comunicação por mensagens |
+| Worker | Processamento em segundo plano |
 
-O DFIR-IRIS está hospedado em uma máquina virtual separada do servidor Wazuh, permitindo a divisão das responsabilidades entre monitoramento e resposta a incidentes.
+## Gerenciamento da implantação
 
-## 4. Preparação do ambiente
+Verificar os contêineres:
 
-Foram realizadas as seguintes atividades:
+```bash
+sudo docker compose ps -a
+```
 
-- Instalação do Ubuntu Server.
-- Configuração inicial da rede.
-- Configuração do firewall UFW.
-- Instalação do Docker Engine.
-- Instalação do Docker Compose.
-- Configuração da rotação de logs.
-- Habilitação do live-restore.
-- Criação de snapshots intermediários.
+Verificar o consumo de recursos:
 
-## 5. Implantação
+```bash
+sudo docker stats --no-stream
+```
 
-O código-fonte foi obtido do repositório oficial:
+Consultar os registros recentes da aplicação:
 
-https://github.com/dfir-iris/iris-web
+```bash
+sudo docker compose logs --tail 50 app
+```
 
-Foi selecionada a versão v2.4.29.
+Os comandos do Docker Compose deverão ser executados dentro do diretório de implantação.
 
-O arquivo de ambiente foi criado a partir do modelo disponibilizado pelo projeto.
+## Exposição de rede
 
-As credenciais do banco de dados e os segredos internos da aplicação foram substituídos por valores exclusivos do laboratório.
+O serviço HTTPS do Nginx permanece publicado exclusivamente na interface loopback.
 
-Os serviços foram implantados utilizando Docker Compose.
+O acesso administrativo e a integração com o Wazuh utilizam túneis SSH separados.
 
-## 6. Persistência
+## Requisitos operacionais
 
-Os dados da aplicação são armazenados em volumes persistentes do Docker.
+- Proteger os arquivos de configuração.
+- Verificar regularmente a saúde dos contêineres.
+- Manter backups protegidos.
+- Acompanhar atualizações de segurança.
+- Validar os serviços após alterações na infraestrutura.
 
-A remoção desses volumes não deve ser realizada durante procedimentos comuns de manutenção ou troubleshooting.
-
-## 7. Acesso administrativo
-
-O acesso administrativo foi implementado por meio de um túnel SSH autenticado por chave Ed25519.
-
-A interface HTTPS permanece restrita à interface loopback da VM.
-
-Não foi configurada exposição pública da aplicação.
-
-## 8. Validação
-
-Foram verificadas:
-
-- Inicialização dos cinco containers.
-- Disponibilidade do Nginx.
-- Comunicação HTTPS.
-- Autenticação administrativa.
-- Carregamento do dashboard.
-
-## 9. Resultado
-
-Status: operacional.
-
-Data da validação: 04/12/2026.
-
-A configuração dos usuários do Blue Team e a integração com o Wazuh serão realizadas em etapas posteriores.
-
-## 10. Referências
+A versão documentada corresponde à versão testada no laboratório, não necessariamente à versão mais recente disponível.
 
 - https://github.com/dfir-iris/iris-web
 - https://docs.dfir-iris.org/
