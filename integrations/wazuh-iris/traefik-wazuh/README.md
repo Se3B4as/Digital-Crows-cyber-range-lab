@@ -39,13 +39,10 @@ Veja [o trecho público do decoder](decoder-example.md) e [a validação](valida
 
 Capturas previamente recortadas, verificadas para publicação: a primeira mostra o decoder em Test durante seu desenvolvimento; a segunda representa a regra ainda experimental. Elas registram configuração, não detecção de ataques reais.
 
-![Decoder cadastrado em Test](../../evidence/sanitized/traefik-wazuh/01-decoder-test.webp)
 
-![Regra de autenticação experimental em YAML](../../evidence/sanitized/traefik-wazuh/02-experimental-rule.webp)
 
 A figura abaixo é uma ilustração editada a partir da captura do detector ativo, com frequência e timestamps ocultos. Foi reconstruída visualmente, não é uma captura forense original e não comprova findings.
 
-![Ilustração sanitizada da configuração do detector](../../evidence/sanitized/traefik-wazuh/03-detector-illustration.png)
 
 ## Limitações e próximos passos
 
