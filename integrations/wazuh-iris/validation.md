@@ -1,48 +1,42 @@
-# Relatório de Validação da Integração Wazuh e DFIR-IRIS
+# Validação da coleta e normalização
 
-## Ambiente de testes
+Data: 21/12/2026.
 
-- Servidor Wazuh: SOC-SERVER10.
-- Servidor DFIR-IRIS: DC-SOC-TOOLS01.
-- Transporte: túnel SSH restrito.
-- Protocolo da aplicação: HTTPS.
-- Dados utilizados: sintéticos.
+| Verificação | Resultado |
+| --- | --- |
+| Eventos de sistema enviados pelo agente do host | Confirmado |
+| Coleta de access logs do Traefik encapsulados pelo Docker | Confirmado |
+| Normalização de campos usando log sintético | Confirmado |
+| Normalização no espaço Custom e indexação de eventos reais | Confirmado (serviços existentes no proxy) |
+| Configuração e ativação do detector | Confirmado |
+| Regra de autenticação do Juice Shop implantada | Experimental |
+| Evento real do Juice Shop | Pendente |
+| Finding gerado pela regra | Pendente |
+| Encaminhamento ao DFIR-IRIS do ambiente atual | Pendente |
 
-## Matriz de testes
+## Exemplo sintético de normalização
 
-| ID | Teste | Resultado |
-|---|---|---|
-| INT-001 | Conectividade da rede interna | Confirmado pelo operador |
-| INT-002 | Estabelecimento do túnel SSH | Aprovado |
-| INT-003 | Verificação da identidade SSH | Aprovado |
-| INT-004 | Validação TLS | Aprovado |
-| INT-005 | Recuperação do túnel | Confirmado pelo operador |
-| INT-006 | Inicialização após reboot | Confirmado pelo operador |
-| INT-007 | Autenticação da API | Aprovado |
-| INT-008 | Autenticação utilizando Python | Confirmado pelo operador |
-| INT-009 | Criação de alerta sintético | Aprovado |
-| INT-010 | Associação ao cliente correto | Aprovado |
-| INT-011 | Visualização do alerta | Aprovado |
-| INT-012 | Bloqueio de alertas pessoais | Pendente |
-| INT-013 | Bloqueio de agentes desconhecidos | Pendente |
-| INT-014 | Bloqueio de configuração inválida | Pendente |
-| INT-015 | Prevenção de duplicidades | Pendente |
-| INT-016 | Validação da automação definitiva | Pendente |
-| INT-017 | Isolamento entre clientes | Pendente |
+Exemplo didático que não representa um evento real, com endereço reservado para documentação e domínio fictício.
 
-## Primeiro alerta sintético
+```json
+{
+  "event": {"dataset": "traefik"},
+  "source": {"ip": "192.0.2.100", "port": 54321},
+  "http": {
+    "request": {"method": "POST"},
+    "response": {"status_code": 401}
+  },
+  "url": {"original": "/rest/user/login", "domain": "juice-shop.example.com", "scheme": "https"},
+  "service": {"name": "juice-shop@docker"}
+}
+```
 
-O primeiro alerta de integração foi criado com sucesso.
+## Evidência observada em eventos reais
 
-- ID: 1.
-- Referência: DC-TEST-001.
-- Severidade: Medium.
-- Status: New.
-- Origem: Wazuh.
-- Cliente: Digital Crows - E-Commerce Cyber Range.
+Após a correção do decoder, uma consulta retornou 29 documentos com campos HTTP normalizados no data stream `wazuh-events-v5-network-activity`. As amostras apresentaram método e status HTTP, origem, domínio, caminho, serviço e espaço Custom. Os registros eram de outros serviços do proxy, não do alvo. O número é um retrato da consulta naquele momento, não uma métrica de cobertura ou volume total.
 
-## Conclusão
+Não são reproduzidos os documentos brutos para preservar endereços, identificadores e tráfego da infraestrutura compartilhada.
 
-O caminho inicial de comunicação segura entre Wazuh e DFIR-IRIS encontra-se operacional.
+## Próxima validação
 
-A aceitação definitiva exige evidências de que somente alertas explicitamente autorizados são encaminhados e que os limites de isolamento são preservados.
+Realizar uma navegação autorizada no Juice Shop e localizar o evento correspondente. Confirmar o identificador real do serviço antes de testar uma falha de login de laboratório. Verificar separadamente o evento normalizado e o finding do detector; um evento por si só não comprova a detecção.
