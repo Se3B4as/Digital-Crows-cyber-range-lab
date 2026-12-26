@@ -6,14 +6,14 @@
 | Data | AAAA-MM-DD |
 | Janela (UTC) | HH:MM - HH:MM |
 | Responsável | [usuário] |
-| Escopo avaliado | [Ex.: Aplicação e API na VM de e-commerce] |
+| Escopo avaliado | [Ex.: Rota autorizada do OWASP Juice Shop via NetBird/Traefik] |
 
 ## Atividades executadas
 
-| # | Horário (UTC) | Origem no lab | Categoria / Técnica | Alvo / Rota | Ação resumida | Detectado no SOC? | ID do alerta / Nota |
+| # | Horário (UTC) | Origem no lab | Categoria / Técnica | Alvo / Rota | Ação resumida | Detectado no Wazuh? | Finding / Caso / Nota |
 |---|---|---|---|---|---|---|---|
 | 01 | AAAA-MM-DD HH:MM:SS | [IP do lab] | T1595.003 | /api/* | Mapeamento inicial de rotas | Pendente | - |
-| 02 | AAAA-MM-DD HH:MM:SS | [IP do lab] | OWASP API1 | /api/... | Teste de controle de acesso entre contas | Pendente | - |
+| 02 | AAAA-MM-DD HH:MM:SS | [IP do lab] | T1110 | POST /rest/user/login | Teste controlado de falha de autenticação | Pendente | - |
 
 ## Artefatos para limpeza pós-exercício
 
